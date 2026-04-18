@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mayah Mughal Salon | Midnight Velvet Edition</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display for Headings, Questrial for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">MAYAH MUGHAL</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">MAYAH <span>MUGHAL</span></a>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Collection</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#booking">Reservations</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-ellipsis-v"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p>ESTABLISHED IN KARACHI</p>
+            <h1>The Art of <span>Modern Beauty.</span></h1>
+            <p>Experience the most exclusive bridal and beauty lounge in Gulistan-e-Johar. We redefine elegance through midnight velvet aesthetics and professional artistry.</p>
+            <a href="#booking" class="btn-luxury">Book An Experience</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section reveal" id="services">
+        <div class="section-header">
+            <p>Exquisite Care</p>
+            <h2>Our Services</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" onclick="toggleService(this)">
+                <i class="fas fa-wind"></i>
+                <h3>Hair Artistry</h3>
+                <p>Sculpting and coloring designed to frame your unique features.</p>
+                <div class="service-details">
+                    <p>Techniques from London & Dubai. We specialize in Ombre, Balayage, and Keratin rituals using global luxury brands.</p>
+                    <span class="price-tag">FROM 3,500 PKR</span>
+                </div>
+            </div>
+            <div class="service-card" onclick="toggleService(this)">
+                <i class="fas fa-magic"></i>
+                <h3>Bridal Lounge</h3>
+                <p>The signature "Mayah Mughal" glow for your most important day.</p>
+                <div class="service-details">
+                    <p>Exclusive bridal suite access, personalized consultations, and high-definition artistry that lasts 18+ hours.</p>
+                    <span class="price-tag">FROM 55,000 PKR</span>
+                </div>
+            </div>
+            <div class="service-card" onclick="toggleService(this)">
+                <i class="fas fa-leaf"></i>
+                <h3>Skin Rituals</h3>
+                <p>Deep rejuvenation using cellular-level technology.</p>
+                <div class="service-details">
+                    <p>Hydra-facials, Gold-infused treatments, and organic brightening rituals tailored to Karachi's climate.</p>
+                    <span class="price-tag">FROM 4,500 PKR</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transformation Section -->
+    <div class="comparison-wrapper reveal">
+        <div class="section-header" style="max-width: 1000px; margin-inline: auto;">
+            <p>Results</p>
+            <h2>The Transformation</h2>
+        </div>
+        <div class="comparison-container">
+            <div class="comparison-img before-img"></div>
+            <div class="comparison-img after-img" id="afterImage"></div>
+            <div class="slider-handle" id="sliderHandle"></div>
+            <input type="range" min="0" max="100" value="50" id="comparisonSlider" style="position:absolute; top:0; width:100%; height:100%; opacity:0; z-index:10; cursor:ew-resize;">
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="section reveal" id="gallery">
+        <div class="section-header">
+            <p>Portfolio</p>
+            <h2>Visual Inspiration</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1594465919760-441fe5908ab0?auto=format&fit=crop&q=80&w=800')" style="background: url('https://images.unsplash.com/photo-1594465919760-441fe5908ab0?auto=format&fit=crop&q=80&w=800') center/cover"></div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800')" style="background: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=800') center/cover"></div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&q=80&w=800')" style="background: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&q=80&w=800') center/cover"></div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1511130558040-bb4481010429?auto=format&fit=crop&q=80&w=800')" style="background: url('https://images.unsplash.com/photo-1511130558040-bb4481010429?auto=format&fit=crop&q=80&w=800') center/cover"></div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section booking-section reveal" id="booking">
+        <div class="booking-info">
+            <h2 class="elegant-font" style="font-size: 4rem; color: var(--white); margin-bottom: 30px;">Request a <br><span style="color: var(--primary);">Reservation</span></h2>
+            <p style="margin-bottom: 40px; color: var(--text-dim);">Due to high demand, we recommend booking at least 48 hours in advance for salon services and 3 months for bridal artistry.</p>
+            <div style="color: var(--primary); font-size: 1.2rem; margin-bottom: 10px;"><i class="fas fa-phone-alt"></i> 0300-2173363</div>
+            <p style="font-size: 0.8rem; letter-spacing: 2px;">RJ MALL • GULISTAN-E-JOHAR • KARACHI</p>
+        </div>
+        <div class="booking-form">
+            <form onsubmit="handleBooking(event)">
+                <div class="form-group"><label>Name</label><input type="text" required></div>
+                <div class="form-group"><label>WhatsApp Number</label><input type="tel" required></div>
+                <div class="form-group">
+                    <label>Inquiry Type</label>
+                    <select required>
+                        <option value="">Select Ritual...</option>
+                        <option>Signature Bridal</option>
+                        <option>Party Glam</option>
+                        <option>Hair Transformation</option>
+                        <option>Skin Therapy</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Preferred Date</label><input type="date" required></div>
+                <button type="submit" class="btn-luxury" style="width: 100%; margin-top: 20px;">Send Request</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section reveal" id="contact" style="padding-top: 0;">
+        <div style="height: 450px; width: 100%; border: 1px solid rgba(197, 160, 89, 0.2);">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3618.570185108269!2d67.1179043!3d24.9126629!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb338df37340001%3A0x67137f68c37d6e8!2sRJ%20Mall!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 100px 10% 40px; text-align: center;">
+        <a href="#" class="logo" style="justify-content: center; font-size: 2.5rem; margin-bottom: 20px;">MAYAH <span>MUGHAL</span></a>
+        <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 50px;">
+            <a href="#" style="color: var(--text-dim); text-decoration: none;">INSTAGRAM</a>
+            <a href="#" style="color: var(--text-dim); text-decoration: none;">FACEBOOK</a>
+            <a href="#" style="color: var(--text-dim); text-decoration: none;">TIKTOK</a>
+        </div>
+        <p style="color: #444; font-size: 0.7rem; letter-spacing: 2px;">&copy; 2024 MAYAH MUGHAL SALON • PRIVATE LOUNGE</p>
+    </footer>
+
+    <!-- Floating Actions -->
+    <div class="floating-actions" style="position: fixed; right: 30px; bottom: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 1000;">
+        <a href="https://wa.me/923002173363" class="float-btn" style="width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; text-decoration: none;"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:03002173363" class="float-btn" style="width: 55px; height: 55px; display: flex; align-items: center; justify-content: center; text-decoration: none;"><i class="fas fa-phone"></i></a>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="this.style.display='none'" style="position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 2000; display: none; align-items: center; justify-content: center; cursor: zoom-out;">
+        <img src="" id="lightboxImg" style="max-width: 90%; max-height: 85%; border: 1px solid var(--primary);">
+    </div>
+
+    <!-- Booking Confirmation -->
+    <div id="confirm-modal" style="position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; display: none; align-items: center; justify-content: center;">
+        <div style="background: var(--bg-card); padding: 50px; border: 1px solid var(--primary); text-align: center; max-width: 500px;">
+            <i class="fas fa-check-double" style="color: var(--primary); font-size: 3rem; margin-bottom: 20px;"></i>
+            <h2 class="elegant-font" style="color: white; margin-bottom: 15px;">Inquiry Received</h2>
+            <p style="color: var(--text-dim); margin-bottom: 30px;">A beauty concierge will contact you on WhatsApp shortly to confirm your exclusive session.</p>
+            <button onclick="closeModal()" class="btn-luxury">Understood</button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
